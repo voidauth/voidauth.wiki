@@ -1,4 +1,3 @@
-# Getting Started
 ## Initial Setup
 > [!WARNING]
 > VoidAuth does **NOT** provide https termination itself, but it is absolutely **required**. This likely means you will need a reverse-proxy with https support in front of VoidAuth, as well as your other services.
