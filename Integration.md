@@ -3,7 +3,7 @@
 When setting up OIDC Clients (Apps) you should follow the guide provided by the application. You will be able to set all the configuration values using the VoidAuth OIDC Clients admin page by creating a new OIDC Client. An example App OIDC documentation guide:
 
 ```
-client_id: "your-client-name"
+client_id: "your-client-id"
 client_secret: "a secure secret"
 redirect_url: "https://client-domain.com/oidc/callback"
 token_endpoint_auth_method: "client_secret_post"
