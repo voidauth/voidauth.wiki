@@ -1,0 +1,71 @@
+# Getting Started
+## Initial Setup
+> [!WARNING]
+> VoidAuth does **NOT** provide https termination itself, but it is absolutely **required**. This likely means you will need a reverse-proxy with https support in front of VoidAuth, as well as your other services.
+
+A simple setup using docker compose might look like this:
+```yaml
+
+services:
+  # ---------------------------------
+  # Your reverse-proxy service here:
+  # caddy, traefik, nginx, etc.
+  # ---------------------------------
+
+  voidauth: 
+    image: voidauth/voidauth:latest
+    volumes:
+      - config:/app/config
+    environment:
+      # Required environment variables
+      APP_DOMAIN: # required
+      STORAGE_KEY: # required
+      DB_PASSWORD: # required
+      DB_HOST: voidauth-db # required, should probably be the same as the db service name
+    depends_on:
+      - voidauth-db
+
+  voidauth-db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: # required
+    volumes:
+      - db:/var/lib/postgresql/data
+
+volumes:
+  config:
+  db:
+```
+> [!IMPORTANT]
+> During the first start of the app, the **initial admin username and password** will be shown in the logs. They will never be shown again. You will need to note them down and use them to create a user for yourself, which you should add to the **auth_admins** group.
+
+> [!IMPORTANT]
+> Any user in the **auth_admins** group will be an administrator in VoidAuth and have access to the admin pages.
+
+## Customization
+### Environment Variables
+VoidAuth is configurable primarily by environment variable. The available environment variables and their defaults are listed in the table below:
+
+| Name | Default | Description | Required |
+| :------------------------- | ---------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------- |
+| APP_URL | | URL VoidAuth will be served on. Must include`https://`. ex. `https://your.domain.here/optional/subpath` | ✅ |
+| APP_TITLE | VoidAuth | Title that will show on the web interface. | |
+| APP_PORT | 3000 | The port that app will listen on. | |
+| APP_COLOR | #906bc7 | Theme color, rgb format; ex. #xxyyzz | |
+| SIGNUP | false | Whether the app allows new users to register themselves without invitation. | |
+| SIGNUP_REQUIRES_APPROVAL | true | Whether new users who register themselves require approval by an admin. | |
+| EMAIL_VERIFICATION | false | If true, users who set or change their email address will get a verification email before it can be used. If you are using an email provider, this should be set to true. | |
+| DB_HOST | | Host address of the database. | ✅ |
+| DB_PASSWORD | | Password of the database. | ✅ |
+| DB_PORT | 5432 | Port of the database. | |
+| DB_USER | postgres | Username used to sign into the database by the app. | |
+| DB_NAME | postgres | Database name used to connect to the database by the app. | |
+| STORAGE_KEY | | Storage encryption key for secret values such as keys and client secrets. Must be at least 32 characters long and should be randomly generated. | ✅ |
+| STORAGE_KEY_SECONDARY | | Secondary storage encryption key, used when rotating the primary storage encryption key. | |
+| PASSWORD_STRENGTH | 2 | The minimum strength of users passwords, at least 3 is recommended. Must be between 0 - 4. | |
+| SMTP_HOST | | SMTP Host; ex. `mail.example.com` | |
+| SMTP_FROM | | SMTP From field; ex.`My App<app@example.com>` | |
+| SMTP_PORT | 587 | SMTP port to use. | |
+| SMTP_SECURE | false | SMTP has TLS/SSL enabled. | |
+| SMTP_USER | | SMTP username used to sign into email provider; ex `user@example.com` | |
+| SMTP_PASS | | SMTP password used to sign into email provider | |
