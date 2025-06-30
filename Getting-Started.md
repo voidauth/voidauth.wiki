@@ -17,7 +17,7 @@ services:
       - config:/app/config
     environment:
       # Required environment variables
-      APP_DOMAIN: # required
+      APP_URL: # required
       STORAGE_KEY: # required
       DB_PASSWORD: # required
       DB_HOST: voidauth-db # required, should probably be the same as the db service name
