@@ -1,6 +1,11 @@
 ## Initial Setup
+VoidAuth currently only supports setup through docker. The container image expects a mounted volume for configuration, and a postgres database connection. There are additional required environment variables listed in the example below.
+
 > [!WARNING]
 > VoidAuth does **NOT** provide https termination itself, but it is absolutely **required**. This likely means you will need a reverse-proxy with https support in front of VoidAuth, as well as your other services.
+
+> [!WARNING]
+> The **APP_URL** environment variable **must** be set to the external url of the VoidAuth service for the OIDC Provider to work properly.
 
 A simple setup using docker compose might look like this:
 ```yaml
@@ -15,6 +20,9 @@ services:
     image: voidauth/voidauth:latest
     volumes:
       - config:/app/config
+    # you may not need this external port mapping, map VoidAuth through your reverse-proxy
+    ports:
+      - "3000:3000"
     environment:
       # Required environment variables
       APP_URL: # required
@@ -35,8 +43,6 @@ volumes:
   config:
   db:
 ```
-> [!WARNING]
-> The **APP_URL** environment variable **must** be set to the external url of the VoidAuth service for the OIDC Provider to work properly.
 
 > [!IMPORTANT]
 > During the first start of the app, the **initial admin username and password** will be shown in the logs. They will never be shown again. You will need to note them down and use them to create a user for yourself, which you should add to the **auth_admins** group.
