@@ -35,6 +35,9 @@ volumes:
   config:
   db:
 ```
+> [!WARNING]
+> The **APP_URL** environment variable **must** be set to the external url of the VoidAuth service for the OIDC Provider to work properly.
+
 > [!IMPORTANT]
 > During the first start of the app, the **initial admin username and password** will be shown in the logs. They will never be shown again. You will need to note them down and use them to create a user for yourself, which you should add to the **auth_admins** group.
 
