@@ -60,6 +60,7 @@ VoidAuth is configurable primarily by environment variable. The available enviro
 | APP_TITLE | VoidAuth | Title that will show on the web interface. | |
 | APP_PORT | 3000 | The port that app will listen on. | |
 | APP_COLOR | #906bc7 | Theme color, rgb format; ex. #xxyyzz | |
+| DEFAULT_REDIRECT | | The home/landing page for your domain. This is where users will be redirected upon accepting an invitation. | |
 | SIGNUP | false | Whether the app allows new users to register themselves without invitation. | |
 | SIGNUP_REQUIRES_APPROVAL | true | Whether new users who register themselves require approval by an admin. | |
 | EMAIL_VERIFICATION | false | If true, users who set or change their email address will get a verification email before it can be used. If you are using an email provider, this should be set to true. | |
