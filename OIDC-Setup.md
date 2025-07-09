@@ -8,9 +8,13 @@ token_endpoint_auth_method: "client_secret_post"
 response_types: "code"
 grant_types: "authorization_code"
 ```
-
+Would be filled out in VoidAuth as follows:
 <p align="center">
   <img src="https://raw.githubusercontent.com/voidauth/voidauth/refs/heads/main/docs/oidc_client.png" width="200">
 </p>
 
-The OIDC Client page starts with sensible defaults, but you must follow the application OIDC setup guide parameters exactly or it is likely your OIDC integration will not work.
+> [!IMPORTANT]
+> At the top of the OIDC Clients pages there is a drop-down panel with info about the VoidAuth OIDC Provider that your Client application will probably need during its OIDC setup.
+
+> [!IMPORTANT]
+> The OIDC Client page starts with sensible defaults, but you must follow the application OIDC setup guide parameters exactly or it is likely your OIDC integration will not work.
