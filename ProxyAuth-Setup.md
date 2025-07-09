@@ -8,13 +8,15 @@ VoidAuth exposes two proxy auth endpoints, which one you use will depend on your
 
 You can set up ProxyAuth secured domains on the VoidAuth Admin ProxyAuth Domains page.
 
-![Screen Shot 2025-07-08 at 20 45 21](https://github.com/user-attachments/assets/b774693a-6ef2-4d15-b193-dbc1a8388f3a)
+<p align=center>
+<img align=center src="https://github.com/user-attachments/assets/b774693a-6ef2-4d15-b193-dbc1a8388f3a" width="300" />
+</p>
 
 > [!WARNING]
 > You must set up your reverse-proxy **AND** VoidAuth correctly to protect a domain! This will usually involve modifying your reverse-proxy config to put the domain 'behind' VoidAuth, and then adding that domain to the VoidAuth ProxyAuth Domain list with an access group(s).
 
 > [!IMPORTANT]
-> You can set up a wildcard ProxyAuth Domain **\*/\*** which would cover any domain not specifically listed in your ProxyAuth Domain settings. Care should be taken to make sure such a domain has a restrictive group assigned like **owners** or **admins**.
+> You can set up a wildcard ProxyAuth Domain **\*/\*** which would cover any domain not specifically listed in your ProxyAuth Domain settings. Special care should be taken to make sure such a domain has a restrictive group assigned like **owners** or **admins**.
 
 ## Caddy
 You can setup ProxyAuth using [Caddy](https://caddyserver.com) as a reverse-proxy with the following CaddyFile which protects domain **app.example.com** using VoidAuth hosted on **auth.example.com**
