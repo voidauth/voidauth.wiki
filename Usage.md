@@ -16,13 +16,13 @@ If the **SIGNUP** environment variable is set, there will be an option on the [L
 </p>
 
 ## Accept Invitation
-Shown if a user visits an active invitation link, this page has the same fields as the [Sign Up](sign-up) form but with any fields already filled in by the admin populated and disabled.
+Shown if a user visits an active invitation link, this page has the same fields as the [Sign Up](#sign-up) form but with any fields already filled in by the admin populated and disabled.
 <p align=center>
 <img src="https://github.com/user-attachments/assets/ebfa072b-a218-4afa-afab-a89be3159638" width="300" />
 </p>
 
 ## Forgot Password
-Shown when the "Forgot Password" button on the login page is clicked, here a user can enter their username or email and receive a [Reset Password](reset-password) link.
+Shown when the "Forgot Password" button on the login page is clicked, here a user can enter their username or email and receive a [Reset Password](#reset-password) link.
 <p align=center>
 <img src="https://github.com/user-attachments/assets/0b408bca-993f-452d-a6f3-b2e5a70ed4dc" width="300" />
 </p>
