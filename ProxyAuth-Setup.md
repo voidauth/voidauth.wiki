@@ -15,8 +15,20 @@ You can set up ProxyAuth secured domains on the VoidAuth Admin ProxyAuth Domains
 > [!WARNING]
 > You must set up your reverse-proxy **AND** VoidAuth correctly to protect a domain! This will usually involve modifying your reverse-proxy config to put the domain 'behind' VoidAuth, and then adding that domain to the VoidAuth ProxyAuth Domain list with an access group(s).
 
+When a user navigates to a protected domain, their access will be checked against all ProxyAuth Domains from **most specific** to **least specific**. In the example below, a user with only the group **users** would **not** have access to **app.example.com/admin/user_accounts** but would have access to **app.example.com/home**. They would likewise not have access to **secret.example.com**.
+
+<p align=center>
+<img align=center src="https://github.com/user-attachments/assets/3f0b0afc-5bcf-436c-8def-f45e68adb019" width="800" />
+</p>
+
+When creating ProxyAuth Domains, remember that the trailing "**/**" and separators like "**.**" **ARE CHECKED**. Access to ***.example.com** would not give access to **example.com**, they must be added seperately.
+
+During navigation to a protected domain, if the user is not signed in they are redirected to the login page. If they are signed in but their user is not in a group in the ProxyAuth Domain, they will be Forbidden from continuing. 
+
+As an alternative to a signed in user, the ProxyAuth endpoints also support authentication/authorization through the Authorization header using Basic Auth. This lets you set up "application" users for monitoring and API access to protected domains.
+
 > [!IMPORTANT]
-> You can set up a wildcard ProxyAuth Domain **\*/\*** which would cover any domain not specifically listed in your ProxyAuth Domain settings. Special care should be taken to make sure such a domain has a restrictive group assigned like **owners** or **admins**.
+> You can set up a wildcard ProxyAuth Domain **\*/\*** which will cover any domain not specifically listed in your ProxyAuth Domain settings. Special care should be taken to make sure such a domain has a restrictive group assigned like **owners** or **admins**.
 
 ## Caddy
 You can setup ProxyAuth using [Caddy](https://caddyserver.com) as a reverse-proxy with the following CaddyFile which protects domain **app.example.com** using VoidAuth hosted on **auth.example.com**
