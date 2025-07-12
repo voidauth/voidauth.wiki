@@ -1,6 +1,3 @@
-> [!WARNING]
-> Under construction
-
 ## Login
 Users are directed to the login portal if they are not already signed into VoidAuth and they either visit the **APP_URL** directly or are redirected there through the **OIDC Client** or **Proxy Auth** flows. VoidAuth supports password login, as well as passkey login (Face ID, Windows Hello, etc). There is also a "Forgot Password" option, which will redirect to the [Forgot Password](#forgot-password) page. The "Remember Me" checkbox will attempt to make the user session last through device restarts for up to one year, as long as the user signs in with their password instead of any other method.
 
@@ -28,6 +25,9 @@ Shown when the "Forgot Password" button on the login page is clicked, here a use
 </p>
 
 ## Profile Settings
+The default page when a user navigates directly to VoidAuth, here a user can change their profile settings, email address, password, or add a passkey.
 <p align=center>
 <img src="https://github.com/user-attachments/assets/091a0122-75d7-44d0-9c97-e395c945cf4f" width="300" />
 </p>
+
+The passkey options will only show if a user's session was not started with a passkey and they have not created a passkey with the current session. When a user login directly to VoidAuth is complete with a method other than a passkey, it will attempt to automatically add a passkey.
