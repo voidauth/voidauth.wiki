@@ -1,4 +1,4 @@
-When setting up OIDC Clients (Apps) you should follow the guide provided by the application. You will be able to set all the configuration values using the VoidAuth OIDC Clients admin page by creating a new OIDC Client. An example App OIDC documentation guide:
+When setting up OIDC Clients (Apps) you should follow the guide provided by the 'client' application. You will be able to set all the configuration values using the VoidAuth OIDC Clients admin page by creating a new OIDC Client. An example App OIDC documentation guide:
 
 ```
 client_id: "your-client-id"
