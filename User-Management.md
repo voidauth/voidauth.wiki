@@ -14,6 +14,12 @@ Once the invitation is created, the invitation link will be generated and displa
 > [!IMPORTANT]
 > Invited users are always 'approved', and if an admin set their initial email address that email will be verified when they accept the invitation.
 
+## Registration
+> [!WARNING]
+> Under construction...
+
+User self-registration is available if the **SIGNUP** environment variable is set to 'true'.
+
 ## Users
 The Users Update page.
 
