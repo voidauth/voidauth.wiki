@@ -10,7 +10,7 @@ grant_types: "authorization_code"
 ```
 Would be filled out in VoidAuth as follows:
 <p align="center">
-  <img src="https://raw.githubusercontent.com/voidauth/voidauth/refs/heads/main/docs/oidc_client.png" width="200">
+  <img src="https://raw.githubusercontent.com/voidauth/voidauth/refs/heads/main/docs/oidc_client.png" width="300">
 </p>
 
 > [!IMPORTANT]
