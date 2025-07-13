@@ -1,13 +1,6 @@
 ## Initial Setup
-VoidAuth currently only supports setup through docker. The container image expects a mounted volume for configuration, and a postgres database connection. There are additional required environment variables listed in the example below.
+VoidAuth currently only supports setup through docker. The container image expects a mounted volume for configuration, and a postgres database connection. There are additional required environment variables listed in the example below, a simple Docker Compose setup:
 
-> [!WARNING]
-> VoidAuth does **NOT** provide https termination itself, but it is absolutely **required**. This likely means you will need a reverse-proxy with https support in front of VoidAuth, as well as your other services.
-
-> [!WARNING]
-> The **APP_URL** environment variable **must** be set to the external url of the VoidAuth service for the OIDC Provider to work properly.
-
-A simple setup using docker compose might look like this:
 ```yaml
 
 services:
@@ -44,8 +37,14 @@ volumes:
   db:
 ```
 
-> [!IMPORTANT]
-> During the first start of the app, the **initial admin username and password** will be shown in the logs. They will never be shown again. You will need to note them down and use them to create a user for yourself, which you should add to the **auth_admins** group.
+> [!WARNING]
+> VoidAuth does **NOT** provide https termination itself, but it is absolutely **required**. This likely means you will need a reverse-proxy with https support in front of VoidAuth, as well as your other services.
+
+> [!WARNING]
+> The **APP_URL** environment variable **must** be set to the external url of the VoidAuth service for the OIDC Provider to work properly, ex. `APP_URL: https://auth.example.com`
+
+> [!CAUTION]
+> During the first start of the app, the **initial admin username and password** will be shown in the logs. They will never be shown again. You will need to note them down and use them to create a user for yourself, which you should add to the **auth_admins** group. Afterwards you may delete the **auth_admin** user.
 
 > [!IMPORTANT]
 > Any user in the **auth_admins** group will be an administrator in VoidAuth and have access to the admin pages.
