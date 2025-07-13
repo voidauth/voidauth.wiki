@@ -1,4 +1,6 @@
 ## Setup
+ProxyAuth Domains are protected through a collaboration between your reverse-proxy and VoidAuth. When a user navigates to a protected domain, your reverse-proxy will check with VoidAuth to ensure the user is logged in and should have access. 
+
 You can set up ProxyAuth secured domains on the VoidAuth Admin ProxyAuth Domains page.
 
 <p align=center>
@@ -19,9 +21,22 @@ When creating ProxyAuth Domains, remember that the trailing "**/**" and separato
 > [!IMPORTANT]
 > You can set up a wildcard ProxyAuth Domain **\*/\*** which will cover any domain not specifically listed in your ProxyAuth Domain settings. Special care should be taken to make sure such a domain has a restrictive group assigned like **owners** or **admins**.
 
-During navigation to a protected domain, if the user is not signed in they are redirected to the login page. If they are signed in but their user is not in a group in the ProxyAuth Domain, they will be Forbidden from continuing. 
+### ProxyAuth and Trusted Header SSO Details
 
-As an alternative to a signed in user, the ProxyAuth endpoints also support authentication/authorization through the Authorization header using Basic Auth. This lets you set up "application" users for monitoring and API access to protected domains.
+ProxyAuth Domains perform multiple steps to determine whether a request should be granted or denied. The following actions happen in VoidAuth during process:
+
+1. Check for Authorization Header Basic Auth, and if so identify the user by username and password in the header. If the user is not found respond with a 401 status code and the WWW-Authenticate response header set.
+2. Check if the request has a valid user Session Cookie, if not then redirect to the login page.
+3. Find which ProxyAuth Domain matches the request host and path. If there is none found respond with a 403 Forbidden status code.
+3. If the user has a security group which would grant access to the ProxyAuth Domain or if the ProxyAuth Domain has no groups, grant access to the resource. If not, respond with a 403 Forbidden status code.
+
+If a request is allowed, the following headers will be set on the response which enabled Trusted Header SSO on certain selfhosted applications:
+* Remote-User
+* Remote-Email
+* Remote-Name
+* Remote-Groups
+
+## Reverse-Proxy Setup
 
 VoidAuth exposes two proxy auth endpoints, which one you use will depend on your reverse-proxy.
 
@@ -33,7 +48,7 @@ VoidAuth exposes two proxy auth endpoints, which one you use will depend on your
 > [!WARNING]
 > You must set up your reverse-proxy **AND** VoidAuth correctly to protect a domain! This will usually involve modifying your reverse-proxy config to put the domain 'behind' VoidAuth, and then adding that domain to the VoidAuth ProxyAuth Domain list with an access group(s).
 
-## Caddy
+### Caddy
 You can setup ProxyAuth using [Caddy](https://caddyserver.com) as a reverse-proxy with the following CaddyFile which protects domain **app.example.com** using VoidAuth hosted on **auth.example.com**
 ``` Caddyfile
 # Serve the authentication gateway itself
