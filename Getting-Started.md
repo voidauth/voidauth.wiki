@@ -50,7 +50,7 @@ volumes:
 > [!IMPORTANT]
 > Any user in the **auth_admins** group will be an administrator in VoidAuth and have access to the admin pages.
 
-## Customization
+## Configuration
 ### Environment Variables
 VoidAuth is configurable primarily by environment variable. The available environment variables and their defaults are listed in the table below:
 
