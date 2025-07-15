@@ -70,13 +70,14 @@ VoidAuth is configurable primarily by environment variable. The available enviro
 | DB_NAME | postgres | Database name used to connect to the database by the app. | | |
 | STORAGE_KEY | | Storage encryption key for secret values such as keys and client secrets. Must be at least 32 characters long and should be randomly generated. If you do not enter one VoidAuth will recommend one to you. | 🔴 | |
 | STORAGE_KEY_SECONDARY | | Secondary storage encryption key, used when rotating the primary storage encryption key. | | |
-| PASSWORD_STRENGTH | 2 | The minimum strength of users passwords, at least 3 is recommended. Must be between 0 - 4. | | |
 | SMTP_HOST | | SMTP Host; ex. `mail.example.com` | | |
 | SMTP_FROM | | SMTP From field; ex.`My App<app@example.com>` | | |
 | SMTP_PORT | 587 | SMTP port to use. | | |
 | SMTP_SECURE | false | SMTP has TLS/SSL enabled. | | |
 | SMTP_USER | | SMTP username used to sign into email provider; ex `user@example.com` | | |
 | SMTP_PASS | | SMTP password used to sign into email provider | | |
+| PASSWORD_STRENGTH | 2 | The minimum strength of users passwords, at least 3 is recommended. Must be between 0 - 4. | | |
+| CONTACT_EMAIL | | The email address used for 'Contact Us' links, which are shown on most end-user pages if this is set. | | |
 
 > [!IMPORTANT]
 > Some configuration options only make sense when used together. **EMAIL_VERIFICATION** should only be set if the **SMTP_** options are also set. Likewise, **SIGNUP_REQUIRES_APPROVAL** does nothing unless **SIGNUP** is set.
@@ -90,4 +91,10 @@ The email templates for email verification, invitations, and password resets can
 
 ### Customization
 > [!IMPORTANT]
-> There are enough branding options between environment variables like **APP_TITLE**, **APP_COLOR**, and config directory customization to remove any end-user reference to VoidAuth branding. You can make it your own!
+> There are enough branding options between environment variables like **APP_TITLE**, **APP_COLOR**, and config directory customization to remove any end-user reference to VoidAuth branding. You can make it your own! Below is an example of some theming changes and light mode enabled:
+>
+> <img width="375" src="https://github.com/user-attachments/assets/66152d9b-b041-4374-91ec-4363ab1cb064" />
+
+### Authentication
+To start setting up protected applications, there are two options available. If the application supports OIDC integration you can follow the instructions in the [[OIDC Setup|OIDC-Setup]] guide. If the application does not support OIDC or you want to secure a domain or resource you should follow the [[ProxyAuth and Trusted Header SSO Setup|ProxyAuth-and-Trusted-Header-SSO-Setup]] guide.
+
