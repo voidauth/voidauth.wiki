@@ -78,6 +78,7 @@ VoidAuth is configurable primarily by environment variable. The available enviro
 | SMTP_PASS | | SMTP password used to sign into email provider | | |
 | PASSWORD_STRENGTH | 2 | The minimum strength of users passwords, at least 3 is recommended. Must be between 0 - 4. | | |
 | CONTACT_EMAIL | | The email address used for 'Contact Us' links, which are shown on most end-user pages if this is set. | | |
+| ADMIN_EMAILS | hourly | The minimum duration between admin notification emails. Can be set to values like: '4 hours', '30 minutes', 'weekly', 'daily', etc. If set to 'false', admin notification emails are disabled. | | | 
 
 > [!IMPORTANT]
 > Some configuration options only make sense when used together. **EMAIL_VERIFICATION** should only be set if the **SMTP_** options are also set. Likewise, **SIGNUP_REQUIRES_APPROVAL** does nothing unless **SIGNUP** is set.
@@ -102,5 +103,5 @@ To start setting up protected applications, there are two options available. If 
 > [!WARNING]
 > The following configurations are not well supported or tested, but may cover additional use-cases.
 ### Multi-Domain Protection
-You can secure multiple domains you own by running multiple instances of VoidAuth using the same database. They should have the same **DB_** variables, but may otherwise have completely different configurations. The **APP_URL** variables of each would cover a different domain. If the domains you were trying to secure were `example.com` and `your-domain.net` you might set the **APP_URL** variables like `https://auth.example.com` and `https://id.your-domain.net` 
+You can secure multiple domains you own by running multiple instances of VoidAuth using the same database. They should have the same **STORAGE_KEY** and **DB_** variables, but may otherwise have completely different configurations. The **APP_URL** variables of each would cover a different domain. If the domains you were trying to secure were `example.com` and `your-domain.net` you might set the **APP_URL** variables like `https://auth.example.com` and `https://id.your-domain.net` 
 
