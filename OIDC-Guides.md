@@ -1,4 +1,3 @@
-# OIDC Guides
 In the guides below, there may be omitted options when those options are set to the default value.
 
 > [!TIP]
