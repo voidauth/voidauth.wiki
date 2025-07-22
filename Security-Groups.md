@@ -13,4 +13,4 @@ Security Groups are used in ProxyAuth for:
 * Trusted Header SSO, a users groups are added to the 'Remote-Groups' header
 
 ### OIDC
-Security Groups are used by OIDC when the OIDC Client requests the 'groups' scope. The OIDC Client may use the groups for authorization itself such as the [Jellyfin SSO Plugin](https://github.com/9p4/jellyfin-plugin-sso).
+Security Groups are used by OIDC when the OIDC Client requests the 'groups' scope. The OIDC Client may use the groups for authorization itself, ex. [Jellyfin SSO Plugin](https://github.com/9p4/jellyfin-plugin-sso).
